@@ -1,0 +1,110 @@
+1. ifconfig
+   Command : ifconfig
+   Use     : Shows network interfaces and their IP addresses.
+             (Old tool, needs net-tools.)
+
+2. ip
+   Command : ip addr show
+   Use     : Modern replacement for ifconfig. Shows IP addresses
+             of all interfaces.
+   Also try: ip route   (shows routes)
+
+3. traceroute
+   Command : traceroute google.com
+   Use     : Shows each router (hop) your packets pass through
+             to reach the destination.
+
+4. tracepath
+   Command : tracepath google.com
+   Use     : Similar to traceroute, but works without root and
+             also shows the path MTU.
+
+5. ping
+   Command : ping -c 4 google.com
+   Use     : Sends 4 test packets to check if a host is reachable
+             and how fast it replies.
+
+6. netstat
+   Command : netstat -tuln
+   Use     : Lists listening TCP/UDP ports and connections.
+             (Needs net-tools.)
+
+7. ss
+   Command : ss -tuln
+   Use     : Modern replacement for netstat. Shows listening
+             ports and sockets, and is faster.
+
+8. dig
+   Command : dig google.com
+   Use     : Queries DNS servers and shows detailed DNS records.
+   Also try: dig google.com MX   (mail records)
+
+9. nslookup
+   Command : nslookup google.com
+   Use     : Simple DNS lookup that shows the IP address of a
+             domain.
+
+10. route
+   Command : route -n
+   Use     : Shows the kernel routing table. (Needs net-tools.)
+   Modern  : ip route
+
+11. host
+   Command : host google.com
+   Use     : Quick and simple DNS lookup with short output.
+
+12. arp
+   Command : arp -a
+   Use     : Shows the ARP table, which maps IP addresses to MAC
+             addresses on your local network.
+   Modern  : ip neigh
+
+13. iwconfig
+   Command : iwconfig
+   Use     : Shows wireless interface details such as Wi-Fi name
+             (ESSID), signal strength and mode.
+   Modern  : iw dev
+
+14. hostname
+   Command : hostname
+   Use     : Shows your computer's name.
+   Also try: hostname -I   (shows your IP addresses)
+
+15. curl or wget
+   Command : curl -I https://google.com
+   Use     : Fetches the headers of a web page from the terminal.
+   Command : wget https://example.com/file.zip
+   Use     : Downloads a file from a URL.
+
+16. mtr
+   Command : mtr google.com
+   Use     : Combines ping and traceroute in a live view, showing
+             packet loss at each hop.
+   Report  : mtr -r -c 10 google.com   (one-time report)
+
+17. whois
+   Command : whois google.com
+   Use     : Shows domain registration details such as owner,
+             registrar and expiry date.
+
+18. ifplugstatus
+   Command : sudo apt install ifplugd
+             ifplugstatus
+   Use     : Checks whether a network cable is plugged in on each
+             interface.
+   Alternative (no extra install):
+             ethtool eth0 | grep "Link detected"
+             (Replace eth0 with your interface name from: ip a)
+
+19. iftop
+   Command : sudo iftop
+   Use     : Shows live bandwidth usage per connection, like
+             "top" for the network.
+   Specific interface: sudo iftop -i wlp2s0
+
+20. tcpdump
+   Command : sudo tcpdump -i any -c 10
+   Use     : Captures and displays 10 network packets in real
+             time.
+   Filter  : sudo tcpdump -i any port 80   (only port 80 traffic)
+
